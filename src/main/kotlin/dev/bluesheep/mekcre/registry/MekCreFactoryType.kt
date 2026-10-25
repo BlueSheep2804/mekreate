@@ -3,6 +3,7 @@ package dev.bluesheep.mekcre.registry
 import com.takenokoshi.mekaddonlib.registration.BlockEntityConstructor
 import com.takenokoshi.mekaddonlib.registration.GuiSizedMachineRegistryObject
 import com.takenokoshi.mekaddonlib.registration.MachineDeferredRegister
+import dev.bluesheep.mekcre.block.attribute.AttributeFactory
 import dev.bluesheep.mekcre.block.attribute.AttributeNoOcclusion
 import dev.bluesheep.mekcre.blockentity.base.SingleInputProcessingFactory
 import dev.bluesheep.mekcre.blockentity.factory.MillingFactoryBlockEntity
@@ -80,6 +81,7 @@ data class MekCreFactoryType<BE: SingleInputProcessingFactory<*>>(
                 ) { builder ->
                     builder
                         .with(
+                            AttributeFactory(this),
                             AttributeTier(tier),
                             AttributeNoOcclusion
                         )

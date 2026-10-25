@@ -83,6 +83,6 @@ object MekCreMod {
 
         event.addProvider(MekCreBlockModelProvider(packOutput, event.existingFileHelper))
         event.addProvider(MekCreItemModelProvider(packOutput, event.existingFileHelper))
+        event.addProvider(MekCreJapaneseLanguageProvider(packOutput))
     }
-
 }

@@ -37,7 +37,10 @@ object MekCreMachines {
         builder
             .with(
                 AttributeUpgradeable { MekCreFactoryType.PRESSING.factories[FactoryTier.BASIC]!!.block },
-                AttributeDescription("A simple machine used for pressing items.")
+                AttributeDescription(
+                    "A simple machine primarily used to process metals into plates.",
+                    "主に金属を板に加工する基本的な機械です。"
+                )
             )
             .withSideConfig(TransmissionType.ITEM, TransmissionType.ENERGY)
             .withEnergyConfig(MekanismConfig.usage.enrichmentChamber, MekanismConfig.storage.enrichmentChamber)
@@ -53,7 +56,7 @@ object MekCreMachines {
         builder
             .with(
                 AttributeUpgradeable { MekCreFactoryType.MILLING.factories[FactoryTier.BASIC]!!.block },
-                AttributeDescription("A simple machine used for milling items.")
+                AttributeDescription("A simple machine used for milling items.", "アイテムを製粉する基本的な機械です。")
             )
             .withSideConfig(TransmissionType.ITEM, TransmissionType.ENERGY)
             .withEnergyConfig(MekanismConfig.usage.enrichmentChamber, MekanismConfig.storage.enrichmentChamber)
@@ -69,7 +72,7 @@ object MekCreMachines {
         builder
             .with(
                 AttributeUpgradeable { MekCreSemiFactoryType.WHEEL_CRUSHING.factories[FactoryTier.BASIC]!!.block },
-                AttributeDescription("A simple machine used for crushing items.")
+                AttributeDescription("An advanced machine used for crushing items.", "アイテムを粉砕する発展的な機械です。")
             )
             .withSideConfig(TransmissionType.ITEM, TransmissionType.ENERGY)
             .withEnergyConfig(MekanismConfig.usage.crusher, MekanismConfig.storage.crusher)
@@ -86,7 +89,10 @@ object MekCreMachines {
             .with(
                 AttributeStateHeatLevel,
                 AttributeNoOcclusion,
-                AttributeDescription("A Magma Cube that converts Mekanism heat into a heat source for Create.")
+                AttributeDescription(
+                    "A Magma Cube that converts Mekanism heat into a heat source for Create.",
+                    "Mekanismの熱をCreateの熱源に変換してくれるマグマキューブです。"
+                )
             )
 //            .with(AttributeUpgradeSupport.create(Upgrade.SPEED))
             .without(AttributeParticleFX::class.java, AttributeUpgradeSupport::class.java)

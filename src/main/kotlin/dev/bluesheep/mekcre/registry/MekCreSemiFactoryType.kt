@@ -2,6 +2,7 @@ package dev.bluesheep.mekcre.registry
 
 import com.takenokoshi.mekaddonlib.registration.GuiSizedMachineRegistryObject
 import com.takenokoshi.mekaddonlib.registration.MachineDeferredRegister
+import dev.bluesheep.mekcre.block.attribute.AttributeFactory
 import dev.bluesheep.mekcre.block.attribute.AttributeNoOcclusion
 import dev.bluesheep.mekcre.blockentity.base.SingleInputProcessingSemiFactory
 import dev.bluesheep.mekcre.blockentity.semifactory.WheelCrusherSemiFactoryBlockEntity
@@ -15,6 +16,7 @@ import mekanism.api.math.MathUtils
 import mekanism.client.ClientRegistrationUtil
 import mekanism.common.MekanismLang
 import mekanism.common.attachments.component.AttachedSideConfig
+import mekanism.common.block.attribute.AttributeFactoryType
 import mekanism.common.block.attribute.AttributeTier
 import mekanism.common.block.attribute.AttributeUpgradeable
 import mekanism.common.config.MekanismConfig
@@ -67,6 +69,7 @@ data class MekCreSemiFactoryType<BE: SingleInputProcessingSemiFactory<*>>(
                 ) { builder ->
                     builder
                         .with(
+                            AttributeFactory(this),
                             AttributeTier(tier),
                             AttributeNoOcclusion
                         )
