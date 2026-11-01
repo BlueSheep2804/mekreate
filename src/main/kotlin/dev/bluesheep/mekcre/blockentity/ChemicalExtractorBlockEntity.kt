@@ -4,6 +4,7 @@ import com.simibubi.create.content.kinetics.base.KineticBlockEntity
 import com.simibubi.create.content.kinetics.belt.behaviour.DirectBeltInputBehaviour
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour
 import com.simibubi.create.foundation.item.ItemHelper
+import dev.bluesheep.mekcre.MekCreLang
 import mekanism.api.Action
 import mekanism.api.AutomationType
 import mekanism.api.chemical.*
@@ -39,7 +40,7 @@ class ChemicalExtractorBlockEntity(
     type,
     pos,
     state
-), IMekanismChemicalHandler {
+), IChemicalCreateMachine {
     companion object {
         fun itemCapabilityProvider(blockEntity: ChemicalExtractorBlockEntity, direction: Direction?): IItemHandler? {
             return blockEntity.inventory
@@ -52,15 +53,7 @@ class ChemicalExtractorBlockEntity(
 
     var processingTicks = -1
     val inventory = ItemStackHandler()
-    val chemicalTank: IChemicalTank = BasicChemicalTank.output(2000, this::setChanged)
-
-    override fun getChemicalTanks(side: Direction?): List<IChemicalTank> {
-        return listOf(chemicalTank)
-    }
-
-    override fun onContentsChanged() {
-        chemicalTank.onContentsChanged()
-    }
+    override val chemicalTank: IChemicalTank = BasicChemicalTank.output(2000, this::setChanged)
 
     override fun addBehaviours(behaviours: MutableList<BlockEntityBehaviour>) {
         behaviours.add(DirectBeltInputBehaviour(this))
@@ -157,11 +150,15 @@ class ChemicalExtractorBlockEntity(
         setChanged()
     }
 
-    // WIP
-    override fun addToGoggleTooltip(tooltip: MutableList<Component?>, isPlayerSneaking: Boolean): Boolean {
-        val x = super.addToGoggleTooltip(tooltip, isPlayerSneaking)
-        tooltip.add(Component.literal(processingTicks.toString()))
-        return x
+    override fun addToGoggleTooltip(tooltip: MutableList<Component>, isPlayerSneaking: Boolean): Boolean {
+        MekCreLang.EXTRACTOR_HEADER.forGoggles(tooltip)
+        addTooltipChemicalInfo(tooltip)
+
+        val headerIndex = tooltip.size
+        super.addToGoggleTooltip(tooltip, isPlayerSneaking)
+        tooltip.removeAt(headerIndex)
+
+        return true
     }
 
     private fun autoExtract() {

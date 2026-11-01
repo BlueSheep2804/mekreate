@@ -21,8 +21,9 @@ class MekCreLanguageProvider(val provider: RegistrateLangProvider) {
             }
         }
 
-        provider.add(MekCreLang.INFUSER_INFO, "Mechanical Infuser Info:")
-        provider.add(MekCreLang.INFUSER_INFO_CHEMICAL, "Chemical: %s")
+        provider.add(MekCreLang.INFUSER_HEADER, "Mechanical Infuser Info:")
+        provider.add(MekCreLang.EXTRACTOR_HEADER, "Chemical Extractor Info:")
+        provider.add(MekCreLang.INFO_CHEMICAL, "Chemical: %s")
 
         provider.add(MekCreLang.HEAT_LEVEL_IDLE, "Idle")
         provider.add(MekCreLang.HEAT_LEVEL_HEATED, "Heated")

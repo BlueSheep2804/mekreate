@@ -16,7 +16,6 @@ import dev.bluesheep.mekcre.registry.MekCreSemiFactoryType
 import fr.iglee42.evolvedmekanism.tiers.EMFactoryTier
 import mekanism.common.block.attribute.AttributeTier
 import mekanism.common.tier.FactoryTier
-import net.minecraft.core.registries.Registries
 import net.minecraft.data.PackOutput
 import net.minecraft.world.item.Item
 import net.minecraft.world.level.block.Block
@@ -88,8 +87,9 @@ class MekCreJapaneseLanguageProvider(output: PackOutput) : LanguageProvider(outp
             add(descriptionId, translate)
         }
 
-        add(MekCreLang.INFUSER_INFO, "メカニカルインフューザーの情報:")
-        add(MekCreLang.INFUSER_INFO_CHEMICAL, "化学物質: %s")
+        add(MekCreLang.INFUSER_HEADER, "メカニカルインフューザーの情報:")
+        add(MekCreLang.EXTRACTOR_HEADER, "ガス抽出機の情報:")
+        add(MekCreLang.INFO_CHEMICAL, "化学物質: %s")
 
         add(MekCreLang.HEAT_LEVEL_IDLE, "待機中")
         add(MekCreLang.HEAT_LEVEL_HEATED, "加熱")

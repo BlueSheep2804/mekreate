@@ -9,7 +9,6 @@ import com.simibubi.create.content.kinetics.belt.transport.TransportedItemStack
 import com.simibubi.create.content.processing.sequenced.SequencedAssemblyRecipe
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour
 import dev.bluesheep.mekcre.MekCreLang
-import dev.bluesheep.mekcre.MekCreMod
 import dev.bluesheep.mekcre.recipe.create.InfusingRecipe
 import dev.bluesheep.mekcre.registry.MekCreRecipeTypes
 import mekanism.api.Action
@@ -18,11 +17,7 @@ import mekanism.api.recipes.ItemStackChemicalToItemStackRecipe
 import mekanism.api.recipes.MekanismRecipeTypes
 import mekanism.api.recipes.ingredients.ChemicalStackIngredient
 import mekanism.api.recipes.vanilla_input.SingleItemChemicalRecipeInput
-import mekanism.common.MekanismLang
-import mekanism.common.util.text.TextUtils
-import net.createmod.catnip.lang.LangBuilder
 import net.createmod.catnip.math.VecHelper
-import net.minecraft.ChatFormatting
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.HolderLookup
@@ -49,7 +44,7 @@ class MechanicalInfuserBlockEntity(
     type,
     pos,
     state
-), IMekanismChemicalHandler {
+), IChemicalCreateMachine {
     companion object {
         fun capabilityProvider(blockEntity: MechanicalInfuserBlockEntity, direction: Direction?): IChemicalHandler? {
             return if (direction != Direction.DOWN) {
@@ -57,21 +52,11 @@ class MechanicalInfuserBlockEntity(
             } else null
         }
     }
-    val inputInfusionTank: IChemicalTank = BasicChemicalTank.inputModern(1000, { true }, this::setChanged)
+    override val chemicalTank: IChemicalTank = BasicChemicalTank.inputModern(1000, { true }, this::setChanged)
     private var beltProcessing: BeltProcessingBehaviour? = null
     var processingTicks: Int = -1
     private var previousSpeed = 0f
     private val metallurgicRecipeType = MekanismRecipeTypes.TYPE_METALLURGIC_INFUSING.get()
-
-    override fun getChemicalTanks(side: Direction?): List<IChemicalTank?> {
-        return if (side != Direction.DOWN) {
-            listOf(inputInfusionTank)
-        } else listOf(null)
-    }
-
-    override fun onContentsChanged() {
-        inputInfusionTank.onContentsChanged()
-    }
 
     override fun addBehaviours(behaviors: MutableList<BlockEntityBehaviour?>) {
         beltProcessing = BeltProcessingBehaviour(this)
@@ -87,8 +72,8 @@ class MechanicalInfuserBlockEntity(
         if (isVirtual) return ProcessingResult.PASS
         val recipes = getRecipe(transported.stack)
         if (recipes.isEmpty()) return ProcessingResult.PASS
-        if (inputInfusionTank.isEmpty) return ProcessingResult.HOLD
-        if (!recipes.any { it.inputChemical.testType(inputInfusionTank.stack) }) return ProcessingResult.PASS
+        if (chemicalTank.isEmpty) return ProcessingResult.HOLD
+        if (!recipes.any { it.inputChemical.testType(chemicalTank.stack) }) return ProcessingResult.PASS
 
         return ProcessingResult.HOLD
     }
@@ -101,13 +86,13 @@ class MechanicalInfuserBlockEntity(
         var recipes = getRecipe(transported.stack)
         if (recipes.isEmpty()) return ProcessingResult.PASS
 
-        val infusionStack = inputInfusionTank.stack
+        val infusionStack = chemicalTank.stack
 
-        if (inputInfusionTank.isEmpty) return ProcessingResult.HOLD
+        if (chemicalTank.isEmpty) return ProcessingResult.HOLD
         recipes = recipes.filter { it.inputChemical.testType(infusionStack) }
         if (recipes.isEmpty()) return ProcessingResult.PASS
         if (recipes.all {
-            it.inputChemical.getNeededAmount(infusionStack) > inputInfusionTank.stored
+            it.inputChemical.getNeededAmount(infusionStack) > chemicalTank.stored
         }) return ProcessingResult.HOLD
 
         val recipe = getRecipe(transported.stack, infusionStack)
@@ -139,7 +124,7 @@ class MechanicalInfuserBlockEntity(
                 transported,
                 TransportedResult.convertToAndLeaveHeld(outputList, held)
             )
-            inputInfusionTank.shrinkStack(recipe.inputChemical.getNeededAmount(infusionStack), Action.EXECUTE)
+            chemicalTank.shrinkStack(recipe.inputChemical.getNeededAmount(infusionStack), Action.EXECUTE)
         }
 
         notifyUpdate()
@@ -158,7 +143,7 @@ class MechanicalInfuserBlockEntity(
         if (processingTicks in 1..<16 && level!!.isClientSide) {
             var vec = VecHelper.getCenterOf(worldPosition)
             vec = vec.subtract(0.0, 1.5, 0.0)
-            val color = Vec3.fromRGB24(inputInfusionTank.stack.chemicalColorRepresentation).toVector3f()
+            val color = Vec3.fromRGB24(chemicalTank.stack.chemicalColorRepresentation).toVector3f()
             val particle = DustParticleOptions(color, 1f)
             level!!.addAlwaysVisibleParticle(particle, vec.x, vec.y, vec.z, 0.0, -.2, 0.0)
         }
@@ -173,7 +158,7 @@ class MechanicalInfuserBlockEntity(
 
     protected override fun write(compound: CompoundTag, registries: HolderLookup.Provider, clientPacket: Boolean) {
         compound.putInt("ProcessingTicks", processingTicks)
-        compound.put("InputInfusionTank", inputInfusionTank.serializeNBT(registries))
+        compound.put("InputInfusionTank", chemicalTank.serializeNBT(registries))
 
         super.write(compound, registries, clientPacket)
     }
@@ -183,30 +168,17 @@ class MechanicalInfuserBlockEntity(
 
         processingTicks = compound.getInt("ProcessingTicks")
 
-        inputInfusionTank.setStackUnchecked(ChemicalStack.EMPTY)
-        inputInfusionTank.deserializeNBT(registries, compound.getCompound("InputInfusionTank"))
+        chemicalTank.setStackUnchecked(ChemicalStack.EMPTY)
+        chemicalTank.deserializeNBT(registries, compound.getCompound("InputInfusionTank"))
     }
 
     override fun addToGoggleTooltip(tooltip: MutableList<Component>, isPlayerSneaking: Boolean): Boolean {
-        MekCreLang.INFUSER_INFO.forGoggles(tooltip)
+        MekCreLang.INFUSER_HEADER.forGoggles(tooltip)
+        addTooltipChemicalInfo(tooltip)
 
+        val headerIndex = tooltip.size
         super.addToGoggleTooltip(tooltip, isPlayerSneaking)
-
-        tooltip.removeAt(1)
-
-        tooltip.add(Component.empty())
-
-        MekCreLang.INFUSER_INFO_CHEMICAL.forGoggles(tooltip)
-
-        LangBuilder(MekCreMod.MODID)
-            .text(ChatFormatting.YELLOW, TextUtils.format(inputInfusionTank.stored))
-            .text(ChatFormatting.GRAY, " / ")
-            .add(
-                MekanismLang.GENERIC_MB.translate(
-                    TextUtils.format(inputInfusionTank.capacity)
-                ).withStyle(ChatFormatting.DARK_GRAY)
-            )
-            .forGoggles(tooltip, 1)
+        tooltip.removeAt(headerIndex)
 
         return true
     }
