@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "mekcre:block/chemical_extractor/block"
+    }
+  }
+}

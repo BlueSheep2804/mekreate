@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_c_plates_osmium": {
+    "has_mekcre_osmium_casing": {
       "conditions": {
         "items": [
           {
-            "items": "#c:plates/osmium"
+            "items": "mekcre:osmium_casing"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_c_plates_osmium"
+      "has_mekcre_osmium_casing"
     ]
   ],
   "rewards": {

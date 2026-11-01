@@ -127,7 +127,19 @@ class MekCreRecipeProvider(output: PackOutput, registries: CompletableFuture<Hol
             .define('S', AllBlocks.SHAFT)
             .define('C', MekCreBlocks.OSMIUM_CASING)
             .define('O', LocationUtil.tagItemCommon("plates/osmium"))
-            .unlockedByHasItem(LocationUtil.tagItemCommon("plates/osmium"))
+            .unlockedByHasItem(MekCreBlocks.OSMIUM_CASING)
+            .save(recipeOutput)
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, MekCreBlocks.CHEMICAL_EXTRACTOR)
+            .pattern("RWR")
+            .pattern(" C ")
+            .pattern("OFO")
+            .define('R', Tags.Items.DUSTS_REDSTONE)
+            .define('W', AllBlocks.COGWHEEL)
+            .define('C', MekCreBlocks.OSMIUM_CASING)
+            .define('O', LocationUtil.tagItemCommon("plates/osmium"))
+            .define('F', Items.FURNACE)
+            .unlockedByHasItem(MekCreBlocks.OSMIUM_CASING)
             .save(recipeOutput)
 
         MekCreFactoryType.ALL.forEach { type ->

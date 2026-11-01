@@ -1,6 +1,7 @@
 {
   "values": [
     "mekcre:mechanical_infuser",
+    "mekcre:chemical_extractor",
     "mekcre:osmium_casing"
   ]
 }

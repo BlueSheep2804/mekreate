@@ -4,6 +4,7 @@ import com.simibubi.create.content.decoration.encasing.CasingBlock
 import com.simibubi.create.content.processing.AssemblyOperatorBlockItem
 import com.simibubi.create.foundation.block.connected.AllCTTypes
 import com.simibubi.create.foundation.block.connected.CTSpriteShifter
+import com.simibubi.create.foundation.data.AssetLookup
 import com.simibubi.create.foundation.data.BlockStateGen
 import com.simibubi.create.foundation.data.BuilderTransformers
 import com.simibubi.create.foundation.data.CreateRegistrate
@@ -12,6 +13,7 @@ import com.simibubi.create.foundation.data.TagGen.axeOrPickaxe
 import com.tterrag.registrate.util.entry.BlockEntry
 import dev.bluesheep.mekcre.LocationUtil
 import dev.bluesheep.mekcre.MekCreMod.REGISTRATE
+import dev.bluesheep.mekcre.block.ChemicalExtractorBlock
 import dev.bluesheep.mekcre.block.EmptyBurnerBlock
 import dev.bluesheep.mekcre.block.MechanicalInfuserBlock
 import dev.bluesheep.mekcre.datagen.MekCreJapaneseLanguageProvider.Companion.addJPLangBlock
@@ -31,6 +33,24 @@ object MekCreBlocks {
         .properties { it.noOcclusion() }
         .transform(axeOrPickaxe<MechanicalInfuserBlock, CreateRegistrate>())
         .blockstate(BlockStateGen.horizontalBlockProvider(true))
+        .item(::AssemblyOperatorBlockItem)
+        .transform(customItemModel())
+        .register()
+
+    val CHEMICAL_EXTRACTOR: BlockEntry<ChemicalExtractorBlock> = REGISTRATE.block(
+        "chemical_extractor",
+        ::ChemicalExtractorBlock
+    )
+        .transform(addJPLangBlock<ChemicalExtractorBlock, CreateRegistrate>("ガス抽出機"))
+        .initialProperties { Blocks.ANDESITE }
+        .properties { it.noOcclusion() }
+        .transform(axeOrPickaxe<ChemicalExtractorBlock, CreateRegistrate>())
+        .blockstate { context, provider ->
+            provider.simpleBlock(
+                context.entry,
+                AssetLookup.partialBaseModel(context, provider)
+            )
+        }
         .item(::AssemblyOperatorBlockItem)
         .transform(customItemModel())
         .register()

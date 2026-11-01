@@ -1,0 +1,61 @@
+{
+  "format_version": "1.9.0",
+  "credit": "Made with Blockbench",
+  "render_type": "cutout",
+  "parent": "block/block",
+  "textures": {
+    "particle": "mekcre:block/osmium_casing",
+    "casing": "mekcre:block/osmium_casing",
+    "top": "mekcre:block/chemical_extractor",
+    "bottom_trim": "mekcre:block/osmium_casing_trim",
+    "ports": "mekanism:block/models/ports",
+    "ports_led": "mekanism:block/models/ports_led"
+  },
+  "elements": [
+    {
+      "name": "top",
+      "from": [2, 12, 2],
+      "to": [14, 16, 14],
+      "rotation": {"angle": 0, "axis": "y", "origin": [0, 12, 0]},
+      "faces": {
+        "north": {"uv": [0, 12, 12, 16], "texture": "#top"},
+        "east": {"uv": [0, 12, 12, 16], "texture": "#top"},
+        "south": {"uv": [0, 12, 12, 16], "texture": "#top"},
+        "west": {"uv": [0, 12, 12, 16], "texture": "#top"},
+        "up": {"uv": [0, 0, 12, 12], "texture": "#top", "cullface": "up"},
+        "down": {"uv": [2, 2, 14, 14], "texture": "#casing"}
+      }
+    },
+    {
+      "name": "bottom",
+      "from": [0, 0, 0],
+      "to": [16, 6, 16],
+      "faces": {
+        "north": {"uv": [0, 10, 16, 16], "texture": "#casing", "cullface": "north"},
+        "east": {"uv": [0, 10, 16, 16], "texture": "#casing", "cullface": "east"},
+        "south": {"uv": [0, 10, 16, 16], "texture": "#casing", "cullface": "south"},
+        "west": {"uv": [0, 10, 16, 16], "texture": "#casing", "cullface": "west"},
+        "up": {"uv": [0, 0, 16, 16], "texture": "#bottom_trim"},
+        "down": {"uv": [0, 0, 16, 16], "texture": "#casing", "cullface": "down"}
+      }
+    },
+    {
+      "name": "port",
+      "from": [4, -0.01, 4],
+      "to": [12, -0.01, 12],
+      "rotation": {"angle": 0, "axis": "y", "origin": [7, 0, 7]},
+      "faces": {
+        "down": {"uv": [0, 0, 8, 8], "texture": "#ports", "cullface": "down"}
+      }
+    },
+    {
+      "name": "port_led",
+      "from": [4, -0.02, 4],
+      "to": [12, -0.02, 12],
+      "rotation": {"angle": 0, "axis": "y", "origin": [7, 0, 7]},
+      "faces": {
+        "down": {"uv": [8, 0, 16, 8], "texture": "#ports_led", "cullface": "down"}
+      }
+    }
+  ]
+}

@@ -4,6 +4,7 @@ import com.mojang.logging.LogUtils
 import com.simibubi.create.AllBlockEntityTypes
 import com.simibubi.create.foundation.data.CreateRegistrate
 import com.tterrag.registrate.providers.ProviderType
+import dev.bluesheep.mekcre.blockentity.ChemicalExtractorBlockEntity
 import dev.bluesheep.mekcre.blockentity.MechanicalInfuserBlockEntity
 import dev.bluesheep.mekcre.datagen.*
 import dev.bluesheep.mekcre.registry.MekCreAttachmentTypes
@@ -15,13 +16,14 @@ import dev.bluesheep.mekcre.registry.MekCreMachines
 import dev.bluesheep.mekcre.registry.MekCreMekanismRecipeTypes
 import dev.bluesheep.mekcre.registry.MekCreRecipeSerializers
 import dev.bluesheep.mekcre.registry.MekCreRecipeTypes
-import mekanism.common.capabilities.Capabilities
+import mekanism.common.capabilities.Capabilities as MekanismCapabilities
 import mekanism.common.capabilities.heat.ITileHeatHandler
 import net.neoforged.bus.api.EventPriority
 import net.neoforged.bus.api.SubscribeEvent
 import net.neoforged.fml.common.EventBusSubscriber
 import net.neoforged.fml.common.Mod
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent
+import net.neoforged.neoforge.capabilities.Capabilities
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent
 import net.neoforged.neoforge.data.event.GatherDataEvent
 import org.slf4j.Logger
@@ -56,13 +58,24 @@ object MekCreMod {
     @SubscribeEvent
     fun registerCapabilities(event: RegisterCapabilitiesEvent) {
         event.registerBlockEntity(
-            Capabilities.CHEMICAL.block,
+            MekanismCapabilities.CHEMICAL.block,
             MekCreBlockEntities.MECHANICAL_INFUSER.get(),
             MechanicalInfuserBlockEntity::capabilityProvider
         )
 
         event.registerBlockEntity(
-            Capabilities.HEAT,
+            Capabilities.ItemHandler.BLOCK,
+            MekCreBlockEntities.CHEMICAL_EXTRACTOR.get(),
+            ChemicalExtractorBlockEntity::itemCapabilityProvider
+        )
+        event.registerBlockEntity(
+            MekanismCapabilities.CHEMICAL.block,
+            MekCreBlockEntities.CHEMICAL_EXTRACTOR.get(),
+            ChemicalExtractorBlockEntity::chemicalCapabilityProvider
+        )
+
+        event.registerBlockEntity(
+            MekanismCapabilities.HEAT,
             AllBlockEntityTypes.HEATER.get()
         ) { blockEntity, direction ->
             return@registerBlockEntity blockEntity as ITileHeatHandler

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "mekcre:osmium_casing"
+    },
+    "F": {
+      "item": "minecraft:furnace"
+    },
+    "O": {
+      "tag": "c:plates/osmium"
+    },
+    "R": {
+      "tag": "c:dusts/redstone"
+    },
+    "W": {
+      "item": "create:cogwheel"
+    }
+  },
+  "pattern": [
+    "RWR",
+    " C ",
+    "OFO"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekcre:chemical_extractor"
+  }
+}
