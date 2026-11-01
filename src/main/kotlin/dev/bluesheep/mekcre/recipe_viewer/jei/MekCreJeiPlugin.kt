@@ -7,6 +7,8 @@ import dev.bluesheep.mekcre.LocationUtil
 import dev.bluesheep.mekcre.registry.MekCreBlocks
 import dev.bluesheep.mekcre.registry.MekCreFactoryType
 import dev.bluesheep.mekcre.registry.MekCreSemiFactoryType
+import mekanism.api.recipes.MekanismRecipeTypes
+import mekanism.client.recipe_viewer.type.RecipeViewerRecipeType
 import mezz.jei.api.IModPlugin
 import mezz.jei.api.JeiPlugin
 import mezz.jei.api.registration.IRecipeCatalystRegistration
@@ -21,15 +23,28 @@ class MekCreJeiPlugin : IModPlugin {
     }
 
     override fun registerCategories(registration: IRecipeCategoryRegistration) {
-        MysteriousItemConversionCategory.RECIPES.add(
-            ConversionRecipe.create(
-                MekCreBlocks.EMPTY_HEATER.asStack(),
-                ItemStack(MekCreMachines.MAGMA_CUBE_HEATER.block)
-            )
-        )
+        MysteriousItemConversionCategory.RECIPES.let { recipes ->
+            if (!recipes.any { it.value.getResultItem(null).`is`(MekCreMachines.MAGMA_CUBE_HEATER.asItem()) }) {
+                recipes.add(
+                    ConversionRecipe.create(
+                        MekCreBlocks.EMPTY_HEATER.asStack(),
+                        ItemStack(MekCreMachines.MAGMA_CUBE_HEATER.block)
+                    )
+                )
+            }
+        }
     }
 
     override fun registerRecipeCatalysts(registration: IRecipeCatalystRegistration) {
+        registration.jeiHelpers.getRecipeType(RecipeViewerRecipeType.METALLURGIC_INFUSING.id)
+            .ifPresent {
+                registration.addRecipeCatalyst(MekCreBlocks.MECHANICAL_INFUSER, it)
+            }
+        registration.jeiHelpers.getRecipeType(RecipeViewerRecipeType.CHEMICAL_CONVERSION.id)
+            .ifPresent {
+                registration.addRecipeCatalyst(MekCreBlocks.CHEMICAL_EXTRACTOR, it)
+            }
+
         registration.jeiHelpers.getRecipeType(LocationUtil.rlCreate("crushing"))
             .ifPresent {
                 registration.addRecipeCatalyst(MekCreMachines.WHEEL_CRUSHER, it)
