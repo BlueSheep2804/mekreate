@@ -1,3 +1,16 @@
 {
-  "parent": "mekcre:block/chemical_extractor/item"
+  "parent": "minecraft:block/block",
+  "children": {
+    "block": {
+      "parent": "mekcre:block/chemical_extractor/block"
+    },
+    "parts": {
+      "parent": "create:block/millstone/inner"
+    }
+  },
+  "item_render_order": [
+    "block",
+    "parts"
+  ],
+  "loader": "neoforge:composite"
 }

@@ -1,5 +1,6 @@
 package dev.bluesheep.mekcre.registry
 
+import com.simibubi.create.AllPartialModels
 import com.simibubi.create.content.decoration.encasing.CasingBlock
 import com.simibubi.create.content.processing.AssemblyOperatorBlockItem
 import com.simibubi.create.foundation.block.connected.AllCTTypes
@@ -16,6 +17,7 @@ import dev.bluesheep.mekcre.MekCreMod.REGISTRATE
 import dev.bluesheep.mekcre.block.ChemicalExtractorBlock
 import dev.bluesheep.mekcre.block.EmptyBurnerBlock
 import dev.bluesheep.mekcre.block.MechanicalInfuserBlock
+import dev.bluesheep.mekcre.datagen.CompositeModelUtils
 import dev.bluesheep.mekcre.datagen.MekCreJapaneseLanguageProvider.Companion.addJPLangBlock
 import dev.bluesheep.mekcre.item.EmptyHeaterBlockItem
 import net.minecraft.world.level.block.Blocks
@@ -52,7 +54,8 @@ object MekCreBlocks {
             )
         }
         .item(::AssemblyOperatorBlockItem)
-        .transform(customItemModel())
+        .model { context, provider -> CompositeModelUtils.partialModel(context, provider, AllPartialModels.MILLSTONE_COG) }
+        .build()
         .register()
 
     val OSMIUM_CASING: BlockEntry<CasingBlock> = REGISTRATE.block(

@@ -38,19 +38,13 @@ class MekCreBlockModelProvider(
 
     override fun registerStatesAndModels() {
         MekCreFactoryType.ALL.forEach { type ->
-            val base = BlockModelBuilder(
-                rl("base"),
-                models().existingFileHelper
-            ).parent(models().getExistingFile(rl("block/factory/${type.name.lowercase()}")))
+            val base = CompositeModelUtils.getTempBlockModel(rl("block/factory/${type.name.lowercase()}"), models().existingFileHelper)
             type.factories.forEach { (tier, machine) ->
                 horizontalBlock(
                     machine.block.get(),
-                    models().getBuilder("block/${machine.id.path}")
-                        .parent(models().getExistingFile(rlMinecraft("block/block")))
+                    models().withExistingParent("block/${machine.id.path}", "block/block")
                         .texture("particle", rl("block/factory/${type.name.lowercase()}/front"))
-                        .customLoader { builder, helper ->
-                            CompositeModelBuilder.begin(builder, helper)
-                        }
+                        .customLoader(CompositeModelBuilder<*>::begin)
                         .child("base", base)
                         .child("front_led", factoryLedModels[tier])
                         .end()
@@ -59,19 +53,13 @@ class MekCreBlockModelProvider(
         }
 
         MekCreSemiFactoryType.ALL.forEach { type ->
-            val base = BlockModelBuilder(
-                rl("base"),
-                models().existingFileHelper
-            ).parent(models().getExistingFile(rl("block/semifactory/${type.name.lowercase()}")))
+            val base = CompositeModelUtils.getTempBlockModel(rl("block/semifactory/${type.name.lowercase()}"), models().existingFileHelper)
             type.factories.forEach { (tier, machine) ->
                 horizontalBlock(
                     machine.block.get(),
-                    models().getBuilder("block/${machine.id.path}")
-                        .parent(models().getExistingFile(rlMinecraft("block/block")))
+                    models().withExistingParent("block/${machine.id.path}", "block/block")
                         .texture("particle", rl("block/semifactory/${type.name.lowercase()}/front"))
-                        .customLoader { builder, helper ->
-                            CompositeModelBuilder.begin(builder, helper)
-                        }
+                        .customLoader(CompositeModelBuilder<*>::begin)
                         .child("base", base)
                         .child("front_led", factoryLedModels[tier])
                         .end()
