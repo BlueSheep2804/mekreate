@@ -6,6 +6,8 @@ import dev.bluesheep.mekcre.block.attribute.AttributeFactory
 import dev.bluesheep.mekcre.block.attribute.AttributeNoOcclusion
 import dev.bluesheep.mekcre.blockentity.base.SingleInputProcessingSemiFactory
 import dev.bluesheep.mekcre.blockentity.semifactory.WheelCrusherSemiFactoryBlockEntity
+import dev.bluesheep.mekcre.config.StorageConfig
+import dev.bluesheep.mekcre.config.UsageConfig
 import dev.bluesheep.mekcre.mixin.BlockTypeAccessor
 import dev.bluesheep.mekcre.mixin.BlockTypeBuilderAccessor
 import dev.bluesheep.mekcre.screen.SingleInputProcessingSemiFactoryScreen
@@ -26,19 +28,24 @@ import mekanism.common.tier.FactoryTier
 import net.minecraft.core.BlockPos
 import net.minecraft.world.level.block.state.BlockState
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent
+import java.util.function.LongSupplier
 
 data class MekCreSemiFactoryType<BE: SingleInputProcessingSemiFactory<*>>(
     override val name: String,
     val baseMachine: () -> BlockRegistryObject<*, *>,
     val beConstructor: SemiFactoryConstructor<BE>,
-    val beClass: Class<BE>
+    val beClass: Class<BE>,
+    val energyUsage: LongSupplier,
+    val energyStorage: LongSupplier
 ): FactoryType<GuiSizedMachineRegistryObject<BE>> {
     companion object {
         val WHEEL_CRUSHING = MekCreSemiFactoryType(
             "wheel_crushing",
             { MekCreMachines.WHEEL_CRUSHER.block },
             ::WheelCrusherSemiFactoryBlockEntity,
-            WheelCrusherSemiFactoryBlockEntity::class.java
+            WheelCrusherSemiFactoryBlockEntity::class.java,
+            UsageConfig.wheelCrusher,
+            StorageConfig.wheelCrusher
         )
 
         val ALL = listOf(WHEEL_CRUSHING)
@@ -74,13 +81,11 @@ data class MekCreSemiFactoryType<BE: SingleInputProcessingSemiFactory<*>>(
                             AttributeNoOcclusion
                         )
                         .withSideConfig(TransmissionType.ITEM, TransmissionType.ENERGY)
-                        .withEnergyConfig(
-                            MekanismConfig.usage.enrichmentChamber
-                        ) {
+                        .withEnergyConfig(energyUsage) {
                             MathUtils.clampToLong(
-                                (MekanismConfig.storage.enrichmentChamber.get() * 0.5)
+                                (energyStorage.asLong * 0.5)
                                     .coerceAtLeast(
-                                        MekanismConfig.usage.enrichmentChamber.get().toDouble()
+                                        energyUsage.asLong.toDouble()
                                     ) * tier.processes.toDouble()
                             )
                         }

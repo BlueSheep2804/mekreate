@@ -5,6 +5,7 @@ import com.simibubi.create.content.kinetics.belt.behaviour.DirectBeltInputBehavi
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour
 import com.simibubi.create.foundation.item.ItemHelper
 import dev.bluesheep.mekcre.MekCreLang
+import dev.bluesheep.mekcre.config.KineticConfig
 import mekanism.api.Action
 import mekanism.api.AutomationType
 import mekanism.api.chemical.*
@@ -88,7 +89,7 @@ class ChemicalExtractorBlockEntity(
     }
 
     override fun calculateStressApplied(): Float {
-        return 8f
+        return KineticConfig.chemicalExtractor.get().toFloat()
     }
 
     override fun tick() {

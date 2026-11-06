@@ -8,6 +8,8 @@ import dev.bluesheep.mekcre.block.attribute.AttributeNoOcclusion
 import dev.bluesheep.mekcre.blockentity.base.SingleInputProcessingFactory
 import dev.bluesheep.mekcre.blockentity.factory.MillingFactoryBlockEntity
 import dev.bluesheep.mekcre.blockentity.factory.PressingFactoryBlockEntity
+import dev.bluesheep.mekcre.config.StorageConfig
+import dev.bluesheep.mekcre.config.UsageConfig
 import dev.bluesheep.mekcre.mixin.BlockTypeAccessor
 import dev.bluesheep.mekcre.mixin.BlockTypeBuilderAccessor
 import dev.bluesheep.mekcre.registry.MekCreMachines.REGISTRY
@@ -29,13 +31,16 @@ import mekanism.common.registration.impl.BlockRegistryObject
 import mekanism.common.registration.impl.ItemRegistryObject
 import mekanism.common.tier.FactoryTier
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent
+import java.util.function.LongSupplier
 
 data class MekCreFactoryType<BE: SingleInputProcessingFactory<*>>(
     override val name: String,
     val baseMachine: () -> BlockRegistryObject<*, *>,
     val holder: (FactoryTier) -> ((ItemRegistryObject<*>) -> Unit),
     val beConstructor: BlockEntityConstructor<BE, Machine<BE>, BlockTile.BlockTileModel<BE, Machine<BE>>>,
-    val beClass: Class<BE>
+    val beClass: Class<BE>,
+    val energyUsage: LongSupplier,
+    val energyStorage: LongSupplier
 ): FactoryType<GuiSizedMachineRegistryObject<BE>> {
     companion object {
         val PRESSING = MekCreFactoryType(
@@ -43,14 +48,18 @@ data class MekCreFactoryType<BE: SingleInputProcessingFactory<*>>(
             { MekCreMachines.MEKANICAL_PRESS.block },
             PressingFactoryBlockEntity::addContainersToItem,
             ::PressingFactoryBlockEntity,
-            PressingFactoryBlockEntity::class.java
+            PressingFactoryBlockEntity::class.java,
+            UsageConfig.mekanicalPress,
+            StorageConfig.mekanicalPress
         )
         val MILLING = MekCreFactoryType(
             "milling",
             { MekCreMachines.MEKANICAL_MILL.block },
             MillingFactoryBlockEntity::addContainersToItem,
             ::MillingFactoryBlockEntity,
-            MillingFactoryBlockEntity::class.java
+            MillingFactoryBlockEntity::class.java,
+            UsageConfig.mekanicalMill,
+            StorageConfig.mekanicalMill
         )
 
         val ALL = listOf(PRESSING, MILLING)
@@ -86,13 +95,11 @@ data class MekCreFactoryType<BE: SingleInputProcessingFactory<*>>(
                             AttributeNoOcclusion
                         )
                         .withSideConfig(TransmissionType.ITEM, TransmissionType.ENERGY)
-                        .withEnergyConfig(
-                            MekanismConfig.usage.enrichmentChamber
-                        ) {
+                        .withEnergyConfig(energyUsage) {
                             MathUtils.clampToLong(
-                                (MekanismConfig.storage.enrichmentChamber.get() * 0.5)
+                                (energyStorage.asLong * 0.5)
                                     .coerceAtLeast(
-                                        MekanismConfig.usage.enrichmentChamber.get().toDouble()
+                                        energyUsage.asLong.toDouble()
                                     ) * tier.processes.toDouble()
                             )
                         }

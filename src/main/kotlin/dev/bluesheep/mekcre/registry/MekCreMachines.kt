@@ -10,11 +10,12 @@ import dev.bluesheep.mekcre.blockentity.MagmaCubeHeaterBlockEntity
 import dev.bluesheep.mekcre.blockentity.machine.WheelCrusherBlockEntity
 import dev.bluesheep.mekcre.blockentity.machine.MekanicalMillBlockEntity
 import dev.bluesheep.mekcre.blockentity.machine.MekanicalPressBlockEntity
+import dev.bluesheep.mekcre.config.StorageConfig
+import dev.bluesheep.mekcre.config.UsageConfig
 import mekanism.common.attachments.component.AttachedSideConfig
 import mekanism.common.block.attribute.AttributeParticleFX
 import mekanism.common.block.attribute.AttributeUpgradeSupport
 import mekanism.common.block.attribute.AttributeUpgradeable
-import mekanism.common.config.MekanismConfig
 import mekanism.common.lib.transmitter.TransmissionType
 import mekanism.common.tier.FactoryTier
 import net.minecraft.world.level.block.Block
@@ -43,7 +44,7 @@ object MekCreMachines {
                 )
             )
             .withSideConfig(TransmissionType.ITEM, TransmissionType.ENERGY)
-            .withEnergyConfig(MekanismConfig.usage.enrichmentChamber, MekanismConfig.storage.enrichmentChamber)
+            .withEnergyConfig(UsageConfig.mekanicalPress, StorageConfig.mekanicalPress)
     }
 
     val MEKANICAL_MILL: SimpleMachineRegistryObject<MekanicalMillBlockEntity> = REGISTRY.registerSimple(
@@ -59,7 +60,7 @@ object MekCreMachines {
                 AttributeDescription("A simple machine used for milling items.", "アイテムを製粉する基本的な機械です。")
             )
             .withSideConfig(TransmissionType.ITEM, TransmissionType.ENERGY)
-            .withEnergyConfig(MekanismConfig.usage.enrichmentChamber, MekanismConfig.storage.enrichmentChamber)
+            .withEnergyConfig(UsageConfig.mekanicalMill, StorageConfig.mekanicalMill)
     }
 
     val WHEEL_CRUSHER: SimpleMachineRegistryObject<WheelCrusherBlockEntity> = REGISTRY.registerSimple(
@@ -75,7 +76,7 @@ object MekCreMachines {
                 AttributeDescription("An advanced machine used for crushing items.", "アイテムを粉砕する発展的な機械です。")
             )
             .withSideConfig(TransmissionType.ITEM, TransmissionType.ENERGY)
-            .withEnergyConfig(MekanismConfig.usage.crusher, MekanismConfig.storage.crusher)
+            .withEnergyConfig(UsageConfig.wheelCrusher, StorageConfig.wheelCrusher)
     }
 
     val MAGMA_CUBE_HEATER: SimpleMachineRegistryObject<MagmaCubeHeaterBlockEntity> = REGISTRY.registerSimple(

@@ -9,6 +9,7 @@ import com.simibubi.create.content.kinetics.belt.transport.TransportedItemStack
 import com.simibubi.create.content.processing.sequenced.SequencedAssemblyRecipe
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour
 import dev.bluesheep.mekcre.MekCreLang
+import dev.bluesheep.mekcre.config.KineticConfig
 import dev.bluesheep.mekcre.recipe.create.InfusingRecipe
 import dev.bluesheep.mekcre.registry.MekCreRecipeTypes
 import mekanism.api.Action
@@ -192,7 +193,7 @@ class MechanicalInfuserBlockEntity(
     }
 
     override fun calculateStressApplied(): Float {
-        return 8f
+        return KineticConfig.mechanicalInfuser.get().toFloat()
     }
 
     override fun onSpeedChanged(prevSpeed: Float) {

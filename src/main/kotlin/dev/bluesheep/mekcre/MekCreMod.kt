@@ -6,6 +6,7 @@ import com.simibubi.create.foundation.data.CreateRegistrate
 import com.tterrag.registrate.providers.ProviderType
 import dev.bluesheep.mekcre.blockentity.ChemicalExtractorBlockEntity
 import dev.bluesheep.mekcre.blockentity.MechanicalInfuserBlockEntity
+import dev.bluesheep.mekcre.config.MekCreConfig
 import dev.bluesheep.mekcre.datagen.*
 import dev.bluesheep.mekcre.registry.MekCreAttachmentTypes
 import dev.bluesheep.mekcre.registry.MekCreBlockEntities
@@ -27,6 +28,7 @@ import net.neoforged.neoforge.capabilities.Capabilities
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent
 import net.neoforged.neoforge.data.event.GatherDataEvent
 import org.slf4j.Logger
+import thedarkcolour.kotlinforforge.neoforge.forge.LOADING_CONTEXT
 import thedarkcolour.kotlinforforge.neoforge.forge.MOD_BUS
 
 @Mod(MekCreMod.MODID)
@@ -50,6 +52,8 @@ object MekCreMod {
         MekCreMachines.REGISTRY.register(MOD_BUS)
         MekCreCreativeTabs.REGISTRY.register(MOD_BUS)
         MekCreAttachmentTypes.REGISTRY.register(MOD_BUS)
+
+        MekCreConfig.register(LOADING_CONTEXT.activeContainer)
     }
 
     @SubscribeEvent
