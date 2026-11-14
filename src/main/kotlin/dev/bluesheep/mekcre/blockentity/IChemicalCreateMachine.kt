@@ -2,6 +2,8 @@ package dev.bluesheep.mekcre.blockentity
 
 import dev.bluesheep.mekcre.MekCreLang
 import dev.bluesheep.mekcre.MekCreMod
+import mekanism.api.Action
+import mekanism.api.chemical.ChemicalStack
 import mekanism.api.chemical.IChemicalTank
 import mekanism.api.chemical.IMekanismChemicalHandler
 import mekanism.common.MekanismLang
@@ -34,5 +36,21 @@ interface IChemicalCreateMachine : IMekanismChemicalHandler {
 
     override fun onContentsChanged() {
         chemicalTank.onContentsChanged()
+    }
+
+    override fun insertChemical(stack: ChemicalStack, side: Direction?, action: Action): ChemicalStack {
+        return stack
+    }
+
+    override fun insertChemical(stack: ChemicalStack, action: Action): ChemicalStack {
+        return stack
+    }
+
+    override fun insertChemical(tank: Int, stack: ChemicalStack, action: Action): ChemicalStack {
+        return stack
+    }
+
+    override fun insertChemical(tank: Int, stack: ChemicalStack, side: Direction?, action: Action): ChemicalStack {
+        return stack
     }
 }
