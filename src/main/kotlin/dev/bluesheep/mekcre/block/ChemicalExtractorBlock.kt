@@ -5,13 +5,20 @@ import com.simibubi.create.content.kinetics.simpleRelays.ICogWheel
 import com.simibubi.create.foundation.block.IBE
 import dev.bluesheep.mekcre.blockentity.ChemicalExtractorBlockEntity
 import dev.bluesheep.mekcre.registry.MekCreBlockEntities
+import mekanism.api.Action
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
+import net.minecraft.world.InteractionHand
+import net.minecraft.world.ItemInteractionResult
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.item.ItemEntity
+import net.minecraft.world.entity.player.Player
+import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.BlockGetter
+import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.entity.BlockEntityType
 import net.minecraft.world.level.block.state.BlockState
+import net.minecraft.world.phys.BlockHitResult
 import net.minecraft.world.phys.shapes.CollisionContext
 import net.minecraft.world.phys.shapes.Shapes
 import net.minecraft.world.phys.shapes.VoxelShape
@@ -46,6 +53,27 @@ class ChemicalExtractorBlock(properties: Properties) : KineticBlock(properties),
                 if (remainder.isEmpty) entity.discard()
                 if (remainder.count < entity.item.count) entity.item = remainder
             }
+    }
+
+    override fun useItemOn(
+        stack: ItemStack,
+        state: BlockState,
+        level: Level,
+        pos: BlockPos,
+        player: Player,
+        hand: InteractionHand,
+        hitResult: BlockHitResult
+    ): ItemInteractionResult {
+        val cap = stack.getCapability(mekanism.common.capabilities.Capabilities.CHEMICAL.item)
+            ?: return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION
+        getBlockEntity(level, pos)?.let { blockEntity ->
+            val tank = blockEntity.chemicalTank
+            if (tank.isEmpty) return ItemInteractionResult.FAIL
+            val remaining = cap.insertChemical(tank.stack, Action.EXECUTE)
+            tank.setStackUnchecked(remaining)
+            return ItemInteractionResult.SUCCESS
+        }
+        return ItemInteractionResult.FAIL
     }
 
     override fun getBlockEntityClass(): Class<ChemicalExtractorBlockEntity> {
