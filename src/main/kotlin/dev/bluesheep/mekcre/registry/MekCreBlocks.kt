@@ -18,7 +18,6 @@ import dev.bluesheep.mekcre.block.ChemicalExtractorBlock
 import dev.bluesheep.mekcre.block.EmptyBurnerBlock
 import dev.bluesheep.mekcre.block.MechanicalInfuserBlock
 import dev.bluesheep.mekcre.datagen.CompositeModelUtils
-import dev.bluesheep.mekcre.datagen.MekCreJapaneseLanguageProvider.Companion.addJPLangBlock
 import dev.bluesheep.mekcre.item.EmptyHeaterBlockItem
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.material.MapColor
@@ -30,7 +29,6 @@ object MekCreBlocks {
         "mechanical_infuser",
         ::MechanicalInfuserBlock
     )
-        .transform(addJPLangBlock<MechanicalInfuserBlock, CreateRegistrate>("メカニカルインフューザー"))
         .initialProperties { Blocks.ANDESITE }
         .properties { it.noOcclusion() }
         .transform(axeOrPickaxe<MechanicalInfuserBlock, CreateRegistrate>())
@@ -43,7 +41,6 @@ object MekCreBlocks {
         "chemical_extractor",
         ::ChemicalExtractorBlock
     )
-        .transform(addJPLangBlock<ChemicalExtractorBlock, CreateRegistrate>("ガス抽出機"))
         .initialProperties { Blocks.ANDESITE }
         .properties { it.noOcclusion() }
         .transform(axeOrPickaxe<ChemicalExtractorBlock, CreateRegistrate>())
@@ -62,7 +59,6 @@ object MekCreBlocks {
         "osmium_casing",
         ::CasingBlock
     )
-        .transform(addJPLangBlock<CasingBlock, CreateRegistrate>("オスミウムケーシング"))
         .properties { it.mapColor(MapColor.WOOD) }
         .transform(BuilderTransformers.casing<CasingBlock> {
             CTSpriteShifter.getCT(
@@ -77,7 +73,6 @@ object MekCreBlocks {
         "empty_heater",
         ::EmptyBurnerBlock
     )
-        .transform(addJPLangBlock<EmptyBurnerBlock, CreateRegistrate>("空のヒーター"))
         .properties { it.noOcclusion() }
         .blockstate { context, provider ->
             provider.simpleBlock(

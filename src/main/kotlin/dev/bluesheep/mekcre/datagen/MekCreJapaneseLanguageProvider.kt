@@ -1,8 +1,8 @@
 package dev.bluesheep.mekcre.datagen
 
 import com.takenokoshi.mekaddonlib.registration.MachineRegistryObject
-import com.tterrag.registrate.builders.BlockBuilder
-import com.tterrag.registrate.builders.ItemBuilder
+import com.tterrag.registrate.util.entry.BlockEntry
+import com.tterrag.registrate.util.entry.ItemEntry
 import dev.bluesheep.mekcre.MekCreLang
 import dev.bluesheep.mekcre.MekCreMod
 import dev.bluesheep.mekcre.block.attribute.AttributeDescription
@@ -10,7 +10,10 @@ import dev.bluesheep.mekcre.block.attribute.AttributeFactory
 import dev.bluesheep.mekcre.datagen.LanguageProviderExtension.add
 import dev.bluesheep.mekcre.datagen.LanguageProviderExtension.addContainer
 import dev.bluesheep.mekcre.datagen.LanguageProviderExtension.addDescription
+import dev.bluesheep.mekcre.ponder.MekCrePonderLang
+import dev.bluesheep.mekcre.registry.MekCreBlocks
 import dev.bluesheep.mekcre.registry.MekCreFactoryType
+import dev.bluesheep.mekcre.registry.MekCreItems
 import dev.bluesheep.mekcre.registry.MekCreMachines
 import dev.bluesheep.mekcre.registry.MekCreSemiFactoryType
 import fr.iglee42.evolvedmekanism.tiers.EMFactoryTier
@@ -47,21 +50,27 @@ class MekCreJapaneseLanguageProvider(output: PackOutput) : LanguageProvider(outp
             MekCreMachines.WHEEL_CRUSHER to "機巧破砕機",
             MekCreMachines.MAGMA_CUBE_HEATER to "マグマキューブヒーター"
         )
+        val BLOCK = mapOf(
+            MekCreBlocks.MECHANICAL_INFUSER to "メカニカルインフューザー",
+            MekCreBlocks.CHEMICAL_EXTRACTOR to "ガス抽出機",
+            MekCreBlocks.OSMIUM_CASING to "オスミウムケーシング",
+            MekCreBlocks.EMPTY_HEATER to "空のヒーター"
+        ).mapKeys(::descriptionIdBlock)
+        val ITEM = mapOf(
+            MekCreItems.OSMIUM_SHEET to "オスミウムの板",
+            MekCreItems.KINETIC_CONTROL_CIRCUIT to "機巧制御回路",
+            MekCreItems.CONTRAPTION_CONTROL_CIRCUIT to "絡繰制御回路",
+            MekCreItems.INCOMPLETE_REFINED_OBSIDIAN_INGOT to "未完成の精製黒曜石インゴット",
+            MekCreItems.INCOMPLETE_REFINED_GLOWSTONE_INGOT to "未完成の精製グロウストーンインゴット",
+            MekCreItems.INCOMPLETE_CONTRAPTION_CONTROL_CIRCUIT to "未完成の絡繰制御回路"
+        ).mapKeys(::descriptionIdItem)
 
-        private val REGISTRATE_ENTRIES = mutableMapOf<() -> String, String>()
-
-        fun <I : Item, P> addJPLang(translate: String): (ItemBuilder<I, P>) -> ItemBuilder<I, P> {
-            return {
-                REGISTRATE_ENTRIES[{ it.get().value().descriptionId }] = translate
-                it
-            }
+        private fun descriptionIdBlock(entry: Map.Entry<BlockEntry<out Block>, String>): String {
+            return entry.key.get().descriptionId
         }
 
-        fun <B : Block, P> addJPLangBlock(translate: String): (BlockBuilder<B, P>) -> BlockBuilder<B, P> {
-            return {
-                REGISTRATE_ENTRIES[{ it.get().value().descriptionId }] = translate
-                it
-            }
+        private fun descriptionIdItem(entry: Map.Entry<ItemEntry<out Item>, String>): String {
+            return entry.key.get().descriptionId
         }
     }
 
@@ -83,9 +92,8 @@ class MekCreJapaneseLanguageProvider(output: PackOutput) : LanguageProvider(outp
             }
         }
 
-        REGISTRATE_ENTRIES.forEach { (descriptionId, translate) ->
-            add(descriptionId, translate)
-        }
+        BLOCK.forEach(::add)
+        ITEM.forEach(::add)
 
         add(MekCreLang.INFUSER_HEADER, "メカニカルインフューザーの情報:")
         add(MekCreLang.EXTRACTOR_HEADER, "ガス抽出機の情報:")
@@ -100,5 +108,11 @@ class MekCreJapaneseLanguageProvider(output: PackOutput) : LanguageProvider(outp
         add(MekCreLang.ASSEMBLY_INFUSE_CHEMICAL, "%sを注入")
 
         add(MekCreLang.HEATER_CAPTURE_ERROR, "入りきらない...")
+
+        MekCrePonderLang.otherJP.forEach(::add)
+        MekCrePonderLang.entries.forEach { entry ->
+            add("${entry.base}.header", entry.headerJP)
+            entry.mapJP.forEach(::add)
+        }
     }
 }
