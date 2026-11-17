@@ -8,6 +8,7 @@ import dev.bluesheep.mekcre.blockentity.ChemicalExtractorBlockEntity
 import dev.bluesheep.mekcre.blockentity.MechanicalInfuserBlockEntity
 import dev.bluesheep.mekcre.config.MekCreConfig
 import dev.bluesheep.mekcre.datagen.*
+import dev.bluesheep.mekcre.ponder.MekCrePonderPlugin
 import dev.bluesheep.mekcre.registry.MekCreAttachmentTypes
 import dev.bluesheep.mekcre.registry.MekCreBlockEntities
 import dev.bluesheep.mekcre.registry.MekCreBlocks
@@ -19,6 +20,7 @@ import dev.bluesheep.mekcre.registry.MekCreRecipeSerializers
 import dev.bluesheep.mekcre.registry.MekCreRecipeTypes
 import mekanism.common.capabilities.Capabilities as MekanismCapabilities
 import mekanism.common.capabilities.heat.ITileHeatHandler
+import net.createmod.ponder.foundation.PonderIndex
 import net.neoforged.bus.api.EventPriority
 import net.neoforged.bus.api.SubscribeEvent
 import net.neoforged.fml.common.EventBusSubscriber
@@ -90,6 +92,11 @@ object MekCreMod {
     fun gatherDataHighest(event: GatherDataEvent) {
         REGISTRATE.addDataGenerator(ProviderType.BLOCK_TAGS, ::MekCreBlockTagsProvider)
         REGISTRATE.addDataGenerator(ProviderType.LANG, ::MekCreLanguageProvider)
+        REGISTRATE.addDataGenerator(ProviderType.LANG) { provider ->
+            PonderIndex.addPlugin(MekCrePonderPlugin())
+
+            PonderIndex.getLangAccess().provideLang(MODID, provider::add)
+        }
     }
 
     @SubscribeEvent

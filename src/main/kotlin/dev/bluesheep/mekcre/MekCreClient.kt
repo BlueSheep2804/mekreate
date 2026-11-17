@@ -1,6 +1,7 @@
 package dev.bluesheep.mekcre
 
 import dev.bluesheep.mekcre.block.renderer.MagmaCubeHeaterBlockRenderer
+import dev.bluesheep.mekcre.ponder.MekCrePonderPlugin
 import dev.bluesheep.mekcre.registry.MekCreMachines
 import dev.bluesheep.mekcre.registry.MekCrePartialModels
 import dev.bluesheep.mekcre.screen.MagmaCubeHeaterScreen
@@ -8,6 +9,7 @@ import dev.bluesheep.mekcre.screen.SingleInputProcessingMachineScreen
 import dev.bluesheep.mekcre.registry.MekCreFactoryType
 import dev.bluesheep.mekcre.registry.MekCreSemiFactoryType
 import mekanism.client.ClientRegistrationUtil
+import net.createmod.ponder.foundation.PonderIndex
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers
 import net.neoforged.api.distmarker.Dist
 import net.neoforged.bus.api.SubscribeEvent
@@ -58,5 +60,7 @@ object MekCreClient {
             MekCreMachines.MAGMA_CUBE_HEATER.tile.get(),
             ::MagmaCubeHeaterBlockRenderer
         )
+
+        PonderIndex.addPlugin(MekCrePonderPlugin())
     }
 }

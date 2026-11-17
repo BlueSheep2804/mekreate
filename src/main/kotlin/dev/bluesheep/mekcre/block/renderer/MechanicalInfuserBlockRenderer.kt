@@ -11,6 +11,7 @@ import net.minecraft.client.renderer.MultiBufferSource
 import net.minecraft.client.renderer.RenderType
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider
 import net.minecraft.util.Mth
+import net.minecraft.world.level.block.state.BlockState
 
 class MechanicalInfuserBlockRenderer(context: BlockEntityRendererProvider.Context) : KineticBlockEntityRenderer<MechanicalInfuserBlockEntity>(context) {
     companion object {
@@ -59,5 +60,9 @@ class MechanicalInfuserBlockRenderer(context: BlockEntityRendererProvider.Contex
         else  // 0.05 ~ 0
             squeeze = Mth.lerp(processingRate * 20, 0f, -1f)
         return Mth.clamp(squeeze, -1f, 0f)
+    }
+
+    override fun getRenderedBlockState(be: MechanicalInfuserBlockEntity?): BlockState? {
+        return shaft(getRotationAxisOf(be))
     }
 }
