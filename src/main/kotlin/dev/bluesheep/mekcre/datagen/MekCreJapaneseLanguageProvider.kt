@@ -8,10 +8,12 @@ import dev.bluesheep.mekcre.MekCreMod
 import dev.bluesheep.mekcre.block.attribute.AttributeDescription
 import dev.bluesheep.mekcre.block.attribute.AttributeFactory
 import dev.bluesheep.mekcre.datagen.LanguageProviderExtension.add
+import dev.bluesheep.mekcre.datagen.LanguageProviderExtension.addChemical
 import dev.bluesheep.mekcre.datagen.LanguageProviderExtension.addContainer
 import dev.bluesheep.mekcre.datagen.LanguageProviderExtension.addDescription
 import dev.bluesheep.mekcre.ponder.MekCrePonderLang
 import dev.bluesheep.mekcre.registry.MekCreBlocks
+import dev.bluesheep.mekcre.registry.MekCreChemicals
 import dev.bluesheep.mekcre.registry.MekCreFactoryType
 import dev.bluesheep.mekcre.registry.MekCreItems
 import dev.bluesheep.mekcre.registry.MekCreMachines
@@ -60,6 +62,11 @@ class MekCreJapaneseLanguageProvider(output: PackOutput) : LanguageProvider(outp
             MekCreItems.OSMIUM_SHEET to "オスミウムの板",
             MekCreItems.KINETIC_CONTROL_CIRCUIT to "機巧制御回路",
             MekCreItems.CONTRAPTION_CONTROL_CIRCUIT to "絡繰制御回路",
+            MekCreItems.ZINC_CRYSTAL to "亜鉛の結晶",
+            MekCreItems.ZINC_SHARD to "亜鉛の欠片",
+            MekCreItems.ZINC_CLUMP to "亜鉛の凝塊",
+            MekCreItems.ZINC_DIRTY_DUST to "汚れた亜鉛の粉",
+            MekCreItems.ZINC_DUST to "亜鉛の粉",
             MekCreItems.INCOMPLETE_REFINED_OBSIDIAN_INGOT to "未完成の精製黒曜石インゴット",
             MekCreItems.INCOMPLETE_REFINED_GLOWSTONE_INGOT to "未完成の精製グロウストーンインゴット",
             MekCreItems.INCOMPLETE_CONTRAPTION_CONTROL_CIRCUIT to "未完成の絡繰制御回路"
@@ -94,6 +101,9 @@ class MekCreJapaneseLanguageProvider(output: PackOutput) : LanguageProvider(outp
 
         BLOCK.forEach(::add)
         ITEM.forEach(::add)
+
+        addChemical(MekCreChemicals.ZINC_SLURRY, "汚れた亜鉛の懸濁液")
+        addChemical(MekCreChemicals.ZINC_SLURRY.cleanSlurry, "純粋な亜鉛の懸濁液")
 
         add(MekCreLang.INFUSER_HEADER, "メカニカルインフューザーの情報:")
         add(MekCreLang.EXTRACTOR_HEADER, "ガス抽出機の情報:")

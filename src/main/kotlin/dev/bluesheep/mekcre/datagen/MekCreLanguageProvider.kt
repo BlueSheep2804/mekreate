@@ -4,8 +4,10 @@ import com.tterrag.registrate.providers.RegistrateLangProvider
 import dev.bluesheep.mekcre.MekCreLang
 import dev.bluesheep.mekcre.block.attribute.AttributeDescription
 import dev.bluesheep.mekcre.datagen.LanguageProviderExtension.add
+import dev.bluesheep.mekcre.datagen.LanguageProviderExtension.addChemical
 import dev.bluesheep.mekcre.datagen.LanguageProviderExtension.addContainer
 import dev.bluesheep.mekcre.datagen.LanguageProviderExtension.addDescription
+import dev.bluesheep.mekcre.registry.MekCreChemicals
 import dev.bluesheep.mekcre.registry.MekCreMachines
 
 class MekCreLanguageProvider(val provider: RegistrateLangProvider) {
@@ -20,6 +22,9 @@ class MekCreLanguageProvider(val provider: RegistrateLangProvider) {
                 provider.addDescription(machine, description)
             }
         }
+
+        provider.addChemical(MekCreChemicals.ZINC_SLURRY, "Dirty Zinc Slurry")
+        provider.addChemical(MekCreChemicals.ZINC_SLURRY.cleanSlurry, "Clean Zinc Slurry")
 
         provider.add(MekCreLang.INFUSER_HEADER, "Mechanical Infuser Info:")
         provider.add(MekCreLang.EXTRACTOR_HEADER, "Chemical Extractor Info:")

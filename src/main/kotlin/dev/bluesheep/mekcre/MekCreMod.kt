@@ -36,6 +36,7 @@ object MekCreMod {
         MekCreRecipeTypes.REGISTRY.register(MOD_BUS)
         MekCreRecipeSerializers.REGISTRY.register(MOD_BUS)
 
+        MekCreChemicals.REGISTRY.register(MOD_BUS)
         MekCreMekanismRecipeTypes.REGISTRY.register(MOD_BUS)
         MekCreMachines.REGISTRY.register(MOD_BUS)
         MekCreCreativeTabs.REGISTRY.register(MOD_BUS)

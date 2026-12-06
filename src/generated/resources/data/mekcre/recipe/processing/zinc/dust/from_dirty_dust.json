@@ -1,0 +1,11 @@
+{
+  "type": "mekanism:enriching",
+  "input": {
+    "count": 1,
+    "item": "mekcre:zinc_dirty_dust"
+  },
+  "output": {
+    "count": 1,
+    "id": "mekcre:zinc_dust"
+  }
+}

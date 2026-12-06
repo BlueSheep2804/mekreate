@@ -1,0 +1,11 @@
+{
+  "type": "mekanism:crushing",
+  "input": {
+    "count": 1,
+    "item": "mekcre:zinc_clump"
+  },
+  "output": {
+    "count": 1,
+    "id": "mekcre:zinc_dirty_dust"
+  }
+}

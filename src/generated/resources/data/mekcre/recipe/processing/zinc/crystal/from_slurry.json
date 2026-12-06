@@ -1,0 +1,11 @@
+{
+  "type": "mekanism:crystallizing",
+  "input": {
+    "amount": 200,
+    "chemical": "mekcre:clean_zinc"
+  },
+  "output": {
+    "count": 1,
+    "id": "mekcre:zinc_crystal"
+  }
+}

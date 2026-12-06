@@ -28,6 +28,7 @@ object MekCreDatagen {
         val packOutput = event.generator.packOutput
         event.addProvider(MekCreLootTableProvider(packOutput, event.lookupProvider))
         event.addProvider(MekCreRecipeProvider(packOutput, event.lookupProvider))
+        event.addProvider(MekCreDataMapProvider(packOutput, event.lookupProvider))
 
         event.addProvider(MekCreBlockModelProvider(packOutput, event.existingFileHelper))
         event.addProvider(MekCreItemModelProvider(packOutput, event.existingFileHelper))

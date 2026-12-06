@@ -9,8 +9,12 @@ import com.simibubi.create.content.kinetics.press.PressingRecipe
 import com.simibubi.create.content.processing.recipe.StandardProcessingRecipe
 import com.simibubi.create.content.processing.sequenced.SequencedAssemblyRecipeBuilder
 import dev.bluesheep.mekcre.LocationUtil
+import dev.bluesheep.mekcre.LocationUtil.rl
+import dev.bluesheep.mekcre.LocationUtil.rlMinecraft
+import dev.bluesheep.mekcre.LocationUtil.tagItemCommon
 import dev.bluesheep.mekcre.recipe.create.InfusingRecipe
 import dev.bluesheep.mekcre.registry.MekCreBlocks
+import dev.bluesheep.mekcre.registry.MekCreChemicals
 import dev.bluesheep.mekcre.registry.MekCreItems
 import dev.bluesheep.mekcre.registry.MekCreMachines
 import dev.bluesheep.mekcre.util.FactoryType
@@ -20,16 +24,27 @@ import dev.lapis256.mekanism_empowered.core.datagen.MekanismDataShapedRecipeBuil
 import fr.iglee42.evolvedmekanism.EvolvedMekanism
 import fr.iglee42.evolvedmekanism.registries.EMTags
 import mekanism.api.chemical.Chemical
+import mekanism.api.chemical.ChemicalStack
+import mekanism.api.datagen.recipe.builder.ChemicalCrystallizerRecipeBuilder
+import mekanism.api.datagen.recipe.builder.ChemicalDissolutionRecipeBuilder
+import mekanism.api.datagen.recipe.builder.FluidChemicalToChemicalRecipeBuilder
+import mekanism.api.datagen.recipe.builder.ItemStackChemicalToItemStackRecipeBuilder
+import mekanism.api.datagen.recipe.builder.ItemStackToItemStackRecipeBuilder
 import mekanism.api.recipes.ingredients.ChemicalStackIngredient
+import mekanism.api.recipes.ingredients.FluidStackIngredient
+import mekanism.api.recipes.ingredients.ItemStackIngredient
 import mekanism.api.recipes.ingredients.creator.IngredientCreatorAccess
-import mekanism.common.registration.impl.DeferredChemical
+import mekanism.common.recipe.ingredients.creator.FluidStackIngredientCreator
+import mekanism.common.recipe.ingredients.creator.ItemStackIngredientCreator
 import mekanism.common.registries.MekanismBlocks
 import mekanism.common.registries.MekanismChemicals
 import mekanism.common.registries.MekanismItems
 import mekanism.common.tags.MekanismTags
 import mekanism.common.tier.FactoryTier
+import net.minecraft.core.Holder
 import net.minecraft.core.HolderLookup
 import net.minecraft.core.registries.BuiltInRegistries
+import net.minecraft.core.registries.Registries
 import net.minecraft.data.PackOutput
 import net.minecraft.data.recipes.RecipeCategory
 import net.minecraft.data.recipes.RecipeOutput
@@ -40,14 +55,18 @@ import net.minecraft.tags.TagKey
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.Items
 import net.minecraft.world.level.ItemLike
+import net.minecraft.world.level.material.Fluid
 import net.neoforged.neoforge.common.Tags
 import net.neoforged.neoforge.common.conditions.ModLoadedCondition
+import net.neoforged.neoforge.fluids.crafting.FluidIngredient
 import java.util.concurrent.CompletableFuture
 
 class MekCreRecipeProvider(output: PackOutput, registries: CompletableFuture<HolderLookup.Provider>) : RecipeProvider(output, registries) {
     override fun buildRecipes(recipeOutput: RecipeOutput) {
         sequencedRecipes(recipeOutput)
         shapedRecipes(recipeOutput)
+
+        oreProcessing(recipeOutput)
 
         pressingRecipeBuilder(LocationUtil.rl("osmium_plate"))
             .require(LocationUtil.tagItemCommon("ingots/osmium"))
@@ -193,9 +212,159 @@ class MekCreRecipeProvider(output: PackOutput, registries: CompletableFuture<Hol
             .build(recipeOutput)
     }
 
+    private fun oreProcessing(recipeOutput: RecipeOutput) {
+        val rawOre = tagItemCommon("raw_materials/zinc")
+        val rawBlock = tagItemCommon("storage_blocks/raw_zinc")
+        val ore = tagItemCommon("ores/zinc")
+
+        val oxygen = MekanismChemicals.OXYGEN
+        val hydrogenChloride = MekanismChemicals.HYDROGEN_CHLORIDE
+        val sulfuricAcid = MekanismChemicals.SULFURIC_ACID
+
+        // Chemical Dissolution Chamber
+        ChemicalDissolutionRecipeBuilder.dissolution(
+            itemStackIngredient(rawOre, 3),
+            chemicalIngredient(sulfuricAcid, 1L),
+            ChemicalStack(MekCreChemicals.ZINC_SLURRY, 2000L),
+            true
+        ).build(recipeOutput, rl("processing/zinc/slurry/dirty/from_raw_ore"))
+
+        ChemicalDissolutionRecipeBuilder.dissolution(
+            itemStackIngredient(ore, 1),
+            chemicalIngredient(sulfuricAcid, 1L),
+            ChemicalStack(MekCreChemicals.ZINC_SLURRY, 1000L),
+            true
+        ).build(recipeOutput, rl("processing/zinc/slurry/dirty/from_ore"))
+
+        ChemicalDissolutionRecipeBuilder.dissolution(
+            itemStackIngredient(rawBlock, 1),
+            chemicalIngredient(sulfuricAcid, 2L),
+            ChemicalStack(MekCreChemicals.ZINC_SLURRY, 6000L),
+            true
+        ).build(recipeOutput, rl("processing/zinc/slurry/dirty/from_raw_block"))
+
+        // Chemical Washer
+        FluidChemicalToChemicalRecipeBuilder.washing(
+            fluidIngredient(TagKey.create(Registries.FLUID, rlMinecraft("water")), 5),
+            chemicalIngredient(MekCreChemicals.ZINC_SLURRY, 1L),
+            ChemicalStack(MekCreChemicals.ZINC_SLURRY.cleanSlurry, 1L)
+        ).build(recipeOutput, rl("processing/zinc/slurry/clean"))
+
+        // Chemical Crystallizer
+        ChemicalCrystallizerRecipeBuilder.crystallizing(
+            chemicalIngredient(MekCreChemicals.ZINC_SLURRY.cleanSlurry, 200L),
+            MekCreItems.ZINC_CRYSTAL.asStack()
+        ).build(recipeOutput, rl("processing/zinc/crystal/from_slurry"))
+
+        // Injecting
+        ItemStackChemicalToItemStackRecipeBuilder.injecting(
+            itemStackIngredient(MekCreItems.ZINC_CRYSTAL.get(), 1),
+            chemicalIngredient(hydrogenChloride, 1L),
+            MekCreItems.ZINC_CLUMP.asStack(),
+            true
+        ).build(recipeOutput, rl("processing/zinc/shard/from_crystal"))
+
+        ItemStackChemicalToItemStackRecipeBuilder.injecting(
+            itemStackIngredient(rawOre, 3),
+            chemicalIngredient(hydrogenChloride, 1L),
+            MekCreItems.ZINC_CLUMP.asStack(8),
+            true
+        ).build(recipeOutput, rl("processing/zinc/shard/from_raw_ore"))
+
+        ItemStackChemicalToItemStackRecipeBuilder.injecting(
+            itemStackIngredient(ore, 1),
+            chemicalIngredient(hydrogenChloride, 1L),
+            MekCreItems.ZINC_CLUMP.asStack(),
+            true
+        ).build(recipeOutput, rl("processing/zinc/shard/from_ore"))
+
+        ItemStackChemicalToItemStackRecipeBuilder.injecting(
+            itemStackIngredient(rawBlock, 1),
+            chemicalIngredient(hydrogenChloride, 2L),
+            MekCreItems.ZINC_CLUMP.asStack(),
+            true
+        ).build(recipeOutput, rl("processing/zinc/shard/from_raw_block"))
+
+        // Purifying
+        ItemStackChemicalToItemStackRecipeBuilder.purifying(
+            itemStackIngredient(MekCreItems.ZINC_SHARD.get(), 1),
+            chemicalIngredient(oxygen, 1L),
+            MekCreItems.ZINC_CLUMP.asStack(1),
+            true
+        ).build(recipeOutput, rl("processing/zinc/clump/from_shard"))
+
+        ItemStackChemicalToItemStackRecipeBuilder.purifying(
+            itemStackIngredient(rawOre, 1),
+            chemicalIngredient(oxygen, 1L),
+            MekCreItems.ZINC_CLUMP.asStack(2),
+            true
+        ).build(recipeOutput, rl("processing/zinc/clump/from_raw_ore"))
+
+        ItemStackChemicalToItemStackRecipeBuilder.purifying(
+            itemStackIngredient(rawBlock, 1),
+            chemicalIngredient(oxygen, 2L),
+            MekCreItems.ZINC_CLUMP.asStack(18),
+            true
+        ).build(recipeOutput, rl("processing/zinc/clump/from_raw_block"))
+
+        ItemStackChemicalToItemStackRecipeBuilder.purifying(
+            itemStackIngredient(ore, 1),
+            chemicalIngredient(oxygen, 1L),
+            MekCreItems.ZINC_CLUMP.asStack(3),
+            true
+        ).build(recipeOutput, rl("processing/zinc/clump/from_ore"))
+
+        ItemStackToItemStackRecipeBuilder.crushing(
+            itemStackIngredient(MekCreItems.ZINC_CLUMP.get(), 1),
+            MekCreItems.ZINC_DIRTY_DUST.asStack()
+        ).build(recipeOutput, rl("processing/zinc/dirty_dust/from_clump"))
+
+        ItemStackToItemStackRecipeBuilder.crushing(
+            itemStackIngredient(tagItemCommon("ingots/zinc"), 1),
+            MekCreItems.ZINC_DUST.asStack()
+        ).build(recipeOutput, rl("processing/zinc/dust/from_ingot"))
+
+        // Enriching
+        ItemStackToItemStackRecipeBuilder.enriching(
+            itemStackIngredient(MekCreItems.ZINC_DIRTY_DUST.get(), 1),
+            MekCreItems.ZINC_DUST.asStack()
+        ).build(recipeOutput, rl("processing/zinc/dust/from_dirty_dust"))
+
+        ItemStackToItemStackRecipeBuilder.enriching(
+            itemStackIngredient(rawOre, 3),
+            MekCreItems.ZINC_DUST.asStack(4)
+        ).build(recipeOutput, rl("processing/zinc/dust/from_raw_ore"))
+
+        ItemStackToItemStackRecipeBuilder.enriching(
+            itemStackIngredient(rawBlock, 1),
+            MekCreItems.ZINC_DUST.asStack(12)
+        ).build(recipeOutput, rl("processing/zinc/dust/from_raw_block"))
+
+        ItemStackToItemStackRecipeBuilder.enriching(
+            itemStackIngredient(ore, 1),
+            MekCreItems.ZINC_DUST.asStack(2)
+        ).build(recipeOutput, rl("processing/zinc/dust/from_ore"))
+    }
+
     // helpers
-    private fun chemicalIngredient(chemical: DeferredChemical<Chemical>, amount: Long): ChemicalStackIngredient {
+    private fun chemicalIngredient(chemical: Holder<Chemical>, amount: Long): ChemicalStackIngredient {
         return ChemicalStackIngredient.of(IngredientCreatorAccess.chemical().of(chemical), amount)
+    }
+
+    private fun itemStackIngredient(item: Item, count: Int): ItemStackIngredient {
+        return ItemStackIngredientCreator.INSTANCE.from(item, count)
+    }
+
+    private fun itemStackIngredient(item: TagKey<Item>, count: Int): ItemStackIngredient {
+        return ItemStackIngredientCreator.INSTANCE.from(item, count)
+    }
+
+    private fun fluidIngredient(fluid: Fluid, amount: Int): FluidStackIngredient {
+        return FluidStackIngredientCreator.INSTANCE.from(FluidIngredient.of(fluid), amount)
+    }
+
+    private fun fluidIngredient(fluid: TagKey<Fluid>, amount: Int): FluidStackIngredient {
+        return FluidStackIngredientCreator.INSTANCE.from(fluid, amount)
     }
 
     private fun SequencedAssemblyRecipeBuilder.addStepInfusing(ingredient: ChemicalStackIngredient): SequencedAssemblyRecipeBuilder {
