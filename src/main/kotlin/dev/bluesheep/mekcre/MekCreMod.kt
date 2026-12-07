@@ -2,6 +2,7 @@ package dev.bluesheep.mekcre
 
 import com.mojang.logging.LogUtils
 import com.simibubi.create.AllBlockEntityTypes
+import com.simibubi.create.api.boiler.BoilerHeater
 import com.simibubi.create.foundation.data.CreateRegistrate
 import dev.bluesheep.mekcre.blockentity.ChemicalExtractorBlockEntity
 import dev.bluesheep.mekcre.blockentity.MechanicalInfuserBlockEntity
@@ -46,7 +47,11 @@ object MekCreMod {
     }
 
     @SubscribeEvent
-    fun commonSetup(event: FMLCommonSetupEvent) {}
+    fun commonSetup(event: FMLCommonSetupEvent) {
+        event.enqueueWork {
+            BoilerHeater.REGISTRY.register(MekCreMachines.MAGMA_CUBE_HEATER.block.get(), BoilerHeater.BLAZE_BURNER)
+        }
+    }
 
     @SubscribeEvent
     fun registerCapabilities(event: RegisterCapabilitiesEvent) {
