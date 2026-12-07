@@ -35,6 +35,8 @@ object MekCreItems {
         sequencedIngredient("incomplete_refined_glowstone_ingot")
     val INCOMPLETE_CONTRAPTION_CONTROL_CIRCUIT: ItemEntry<SequencedAssemblyItem> =
         sequencedIngredient("incomplete_contraption_control_circuit")
+    val INCOMPLETE_REFINED_REDSTONE_INGOT: ItemEntry<SequencedAssemblyItem> =
+        sequencedIngredient("incomplete_refined_redstone_ingot")
 
     private fun simpleItem(name: String): ItemBuilder<Item, CreateRegistrate> {
         return REGISTRATE.item(name, ::Item)

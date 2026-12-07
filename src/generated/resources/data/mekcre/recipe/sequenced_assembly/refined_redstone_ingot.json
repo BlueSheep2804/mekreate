@@ -1,0 +1,66 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "evolvedmekanism"
+    }
+  ],
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "minecraft:redstone"
+  },
+  "loops": 2,
+  "results": [
+    {
+      "id": "evolvedmekanism:ingot_refined_redstone"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "mekcre:infusing",
+      "chemical": {
+        "amount": 100,
+        "chemical": "mekanism:osmium"
+      },
+      "ingredients": [
+        {
+          "item": "mekcre:incomplete_refined_redstone_ingot"
+        }
+      ],
+      "results": [
+        {
+          "id": "mekcre:incomplete_refined_redstone_ingot"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "mekcre:incomplete_refined_redstone_ingot"
+        }
+      ],
+      "results": [
+        {
+          "id": "mekcre:incomplete_refined_redstone_ingot"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "mekcre:incomplete_refined_redstone_ingot"
+        }
+      ],
+      "results": [
+        {
+          "id": "mekcre:incomplete_refined_redstone_ingot"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "mekcre:incomplete_refined_redstone_ingot"
+  }
+}

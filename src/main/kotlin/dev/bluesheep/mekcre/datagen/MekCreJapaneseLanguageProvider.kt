@@ -69,7 +69,8 @@ class MekCreJapaneseLanguageProvider(output: PackOutput) : LanguageProvider(outp
             MekCreItems.ZINC_DUST to "亜鉛の粉",
             MekCreItems.INCOMPLETE_REFINED_OBSIDIAN_INGOT to "未完成の精製黒曜石インゴット",
             MekCreItems.INCOMPLETE_REFINED_GLOWSTONE_INGOT to "未完成の精製グロウストーンインゴット",
-            MekCreItems.INCOMPLETE_CONTRAPTION_CONTROL_CIRCUIT to "未完成の絡繰制御回路"
+            MekCreItems.INCOMPLETE_CONTRAPTION_CONTROL_CIRCUIT to "未完成の絡繰制御回路",
+            MekCreItems.INCOMPLETE_REFINED_REDSTONE_INGOT to "未完成の精製レッドストーンインゴット"
         ).mapKeys(::descriptionIdItem)
 
         private fun descriptionIdBlock(entry: Map.Entry<BlockEntry<out Block>, String>): String {

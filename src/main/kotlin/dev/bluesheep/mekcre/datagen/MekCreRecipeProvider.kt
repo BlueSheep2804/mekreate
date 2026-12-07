@@ -22,6 +22,7 @@ import dev.bluesheep.mekcre.registry.MekCreFactoryType
 import dev.bluesheep.mekcre.registry.MekCreSemiFactoryType
 import dev.lapis256.mekanism_empowered.core.datagen.MekanismDataShapedRecipeBuilder
 import fr.iglee42.evolvedmekanism.EvolvedMekanism
+import fr.iglee42.evolvedmekanism.registries.EMItems
 import fr.iglee42.evolvedmekanism.registries.EMTags
 import mekanism.api.chemical.Chemical
 import mekanism.api.chemical.ChemicalStack
@@ -214,6 +215,16 @@ class MekCreRecipeProvider(output: PackOutput, registries: CompletableFuture<Hol
             .addStep(::DeployerApplicationRecipe) { rb -> rb.require(AllItems.ELECTRON_TUBE) }
             .addStepInfusing(chemicalIngredient(MekanismChemicals.REFINED_OBSIDIAN, 40))
             .build(recipeOutput)
+
+        SequencedAssemblyRecipeBuilder(rl("refined_redstone_ingot"))
+            .require(Items.REDSTONE)
+            .transitionTo(MekCreItems.INCOMPLETE_REFINED_REDSTONE_INGOT)
+            .addOutput(EMItems.REFINED_REDSTONE_INGOT, 1f)
+            .loops(2)
+            .addStepInfusing(chemicalIngredient(MekanismChemicals.OSMIUM, 100))
+            .addStep(::PressingRecipe) { it }
+            .addStep(::PressingRecipe) { it }
+            .build(recipeOutput.withConditions(ModLoadedCondition(EvolvedMekanism.MODID)))
     }
 
     private fun oreProcessing(recipeOutput: RecipeOutput) {
