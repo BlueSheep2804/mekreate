@@ -16,7 +16,7 @@ object MekCreItems {
 
     val ZINC_SHARD = resourceItem("zinc", "shard")
     val ZINC_CRYSTAL = resourceItem("zinc", "crystal")
-    val ZINC_DUST = resourceItem("zinc", "dust")
+    val ZINC_DUST = resourceItemCommon("zinc", "dust")
     val ZINC_DIRTY_DUST = resourceItem("zinc", "dirty_dust")
     val ZINC_CLUMP = resourceItem("zinc", "clump")
 
@@ -43,6 +43,13 @@ object MekCreItems {
     private fun resourceItem(material: String, type: String): ItemEntry<Item> {
         return simpleItem("${material}_$type")
             .tag(LocationUtil.tagItemMekanism("${type}s"))
+            .tag(LocationUtil.tagItemCommon("${type}s/$material"))
+            .register()
+    }
+
+    private fun resourceItemCommon(material: String, type: String): ItemEntry<Item> {
+        return simpleItem("${material}_$type")
+            .tag(LocationUtil.tagItemCommon("${type}s"))
             .tag(LocationUtil.tagItemCommon("${type}s/$material"))
             .register()
     }
