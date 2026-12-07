@@ -1,19 +1,19 @@
 modLoader="kotlinforforge"
 loaderVersion="${loader_version_range}"
 license="${mod_license}"
-#issueTrackerURL="https://change.me.to.your.issue.tracker.example.invalid/"
+issueTrackerURL="https://github.com/BlueSheep2804/mekreate/issues"
 
 [[mods]]
 modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
 #updateJSONURL="https://change.me.example.invalid/updates.json"
-#displayURL="https://change.me.to.your.mods.homepage.example.invalid/"
-#logoFile="examplemod.png"
+displayURL="https://github.com/BlueSheep2804/mekreate"
+logoFile="icon.png"
 #credits=""
 authors="BlueSheep2804"
 description='''
-Example mod description.
+A mod that adds interoperability between Mekanism and Create.
 '''
 
 [[mixins]]
