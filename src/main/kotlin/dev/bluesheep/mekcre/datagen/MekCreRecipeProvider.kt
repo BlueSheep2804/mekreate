@@ -50,10 +50,14 @@ import net.minecraft.data.recipes.RecipeCategory
 import net.minecraft.data.recipes.RecipeOutput
 import net.minecraft.data.recipes.RecipeProvider
 import net.minecraft.data.recipes.ShapedRecipeBuilder
+import net.minecraft.data.recipes.SimpleCookingRecipeBuilder
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.tags.TagKey
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.Items
+import net.minecraft.world.item.crafting.BlastingRecipe
+import net.minecraft.world.item.crafting.Ingredient
+import net.minecraft.world.item.crafting.SmeltingRecipe
 import net.minecraft.world.level.ItemLike
 import net.minecraft.world.level.material.Fluid
 import net.neoforged.neoforge.common.Tags
@@ -344,6 +348,26 @@ class MekCreRecipeProvider(output: PackOutput, registries: CompletableFuture<Hol
             itemStackIngredient(ore, 1),
             MekCreItems.ZINC_DUST.asStack(2)
         ).build(recipeOutput, rl("processing/zinc/dust/from_ore"))
+
+        // Furnace
+        SimpleCookingRecipeBuilder.smelting(
+            Ingredient.of(MekCreItems.ZINC_DUST),
+            RecipeCategory.MISC,
+            AllItems.ZINC_INGOT.asStack(1),
+            0.3f,
+            200
+        )
+            .unlockedBy("has_dust", has(MekCreItems.ZINC_DUST))
+            .save(recipeOutput, rl("processing/zinc/ingot/from_dust_smelting"))
+        SimpleCookingRecipeBuilder.blasting(
+            Ingredient.of(MekCreItems.ZINC_DUST),
+            RecipeCategory.MISC,
+            AllItems.ZINC_INGOT.asStack(1),
+            0.3f,
+            100
+        )
+            .unlockedBy("has_dust", has(MekCreItems.ZINC_DUST))
+            .save(recipeOutput, rl("processing/zinc/ingot/from_dust_blasting"))
     }
 
     // helpers
