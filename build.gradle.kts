@@ -28,8 +28,8 @@ object ModInfo {
     const val mod_version = "1.0.0"
     const val mod_group_id = "dev.bluesheep.mekcre"
 
-    const val curseforge_project_id = ""
-    const val modrinth_project_id = ""
+    const val curseforge_project_id = "1858594"
+//    const val modrinth_project_id = ""
 
     const val mekanism_version = "10.7.19.85"
     const val create_version = "6.0.10-280"
@@ -285,11 +285,14 @@ publishMods {
         minecraftVersions.add(ModInfo.minecraft_version)
         client = true
         server = true
+
+        requires("kotlin-for-forge", "mekanism", "mekanism-addon-library", "create")
+        optional("evolved-mekanism")
     }
 
-    modrinth {
-        accessToken = providers.environmentVariable("MODRINTH_TOKEN").getOrElse("")
-        projectId = ModInfo.modrinth_project_id
-        minecraftVersions.add(ModInfo.minecraft_version)
-    }
+//    modrinth {
+//        accessToken = providers.environmentVariable("MODRINTH_TOKEN").getOrElse("")
+//        projectId = ModInfo.modrinth_project_id
+//        minecraftVersions.add(ModInfo.minecraft_version)
+//    }
 }
