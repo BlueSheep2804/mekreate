@@ -25,7 +25,7 @@ object ModInfo {
     const val mod_id = "mekcre"
     const val mod_name = "Mekanism x Create"
     const val mod_license = "MIT"
-    const val mod_version = "1.0.0"
+    const val mod_version = "1.0.1"
     const val mod_group_id = "dev.bluesheep.mekcre"
 
     const val curseforge_project_id = "1858594"
