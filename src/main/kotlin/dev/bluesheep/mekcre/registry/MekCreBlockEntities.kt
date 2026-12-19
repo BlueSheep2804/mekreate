@@ -11,9 +11,6 @@ import dev.bluesheep.mekcre.block.renderer.MechanicalInfuserBlockVisual
 import dev.bluesheep.mekcre.blockentity.ChemicalExtractorBlockEntity
 import dev.bluesheep.mekcre.blockentity.MechanicalInfuserBlockEntity
 import dev.engine_room.flywheel.lib.visualization.SimpleBlockEntityVisualizer
-import net.minecraft.client.renderer.blockentity.BlockEntityRenderer
-import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider
-import net.minecraft.world.level.block.entity.BlockEntity
 
 object MekCreBlockEntities {
     val MECHANICAL_INFUSER: BlockEntityEntry<MechanicalInfuserBlockEntity> = REGISTRATE
@@ -24,7 +21,7 @@ object MekCreBlockEntities {
             }
         }
         .validBlock(MekCreBlocks.MECHANICAL_INFUSER::get)
-        .renderer(rendererFunction(::MechanicalInfuserBlockRenderer))
+        .renderer { NonNullFunction(::MechanicalInfuserBlockRenderer) }
         .register()
 
     val CHEMICAL_EXTRACTOR: BlockEntityEntry<ChemicalExtractorBlockEntity> = REGISTRATE
@@ -34,12 +31,8 @@ object MekCreBlockEntities {
             false
         )
         .validBlock(MekCreBlocks.CHEMICAL_EXTRACTOR::get)
-        .renderer(rendererFunction(::ChemicalExtractorBlockRenderer))
+        .renderer { NonNullFunction(::ChemicalExtractorBlockRenderer) }
         .register()
 
     fun register() {}
-
-    private fun <BE: BlockEntity> rendererFunction(constructor: (BlockEntityRendererProvider.Context) -> BlockEntityRenderer<BE>): () -> NonNullFunction<BlockEntityRendererProvider.Context, BlockEntityRenderer<in BE>> {
-        return { NonNullFunction<BlockEntityRendererProvider.Context, BlockEntityRenderer<in BE>> { constructor.invoke(it) } }
-    }
 }
